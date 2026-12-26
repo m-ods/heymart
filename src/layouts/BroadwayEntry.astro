@@ -1,0 +1,203 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+
+const { frontmatter } = Astro.props;
+const field = frontmatter.field;
+const capital = frontmatter.capital;
+const splitCapital = frontmatter.splitCapital;
+const category = frontmatter.category;
+const stat = frontmatter.stat;
+const title = `${field}: ${capital}`;
+const description = `${capital} is the Broadway of ${field.toLowerCase()}. ${stat}`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title} - Broadway - HEYMART</title>
+		<meta name="description" content={description} />
+	</head>
+	<body>
+		<main class="page">
+			<SiteHeader />
+
+			<p class="back-row">
+				<a href="/broadway">&larr; All Broadways</a>
+				{category && <span class="crumb-sep">/</span>}
+				{category && <span class="crumb-cat">{category}</span>}
+			</p>
+
+			<article class="post">
+				<header>
+					<p class="kicker">{field}</p>
+					<h1>{capital}</h1>
+					{splitCapital && <p class="split">Split crown: {splitCapital}</p>}
+				</header>
+
+				<div class="content">
+					{stat && (
+						<div class="stat-callout">
+							<strong>The power-law claim:</strong> {stat}
+						</div>
+					)}
+
+					<slot />
+
+					<p class="footer-back">
+						<a href="/broadway">&larr; Back to every Broadway</a>
+					</p>
+				</div>
+			</article>
+		</main>
+
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				font-family: Verdana, system-ui, sans-serif;
+				background: #3d3d3d;
+				color: #1a1a1a;
+			}
+
+			body {
+				margin: 0;
+				min-height: 100vh;
+				padding: 24px;
+			}
+
+			.page {
+				width: 100%;
+				max-width: 1040px;
+				margin: 0 auto;
+				background: #ffffff;
+				border-radius: 8px;
+				padding: 20px;
+			}
+
+			a {
+				color: #1155cc;
+				text-decoration: underline;
+				text-decoration-thickness: 1px;
+				text-underline-offset: 2px;
+			}
+
+			a:hover {
+				color: #0b3d91;
+			}
+
+			.back-row {
+				margin: 0 0 14px;
+				font-size: 14px;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+
+			.crumb-sep,
+			.crumb-cat {
+				color: #666666;
+			}
+
+			.post {
+				border: 6px solid #d4f2ff;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+
+			header {
+				background: linear-gradient(180deg, #2ab7ff 0%, #008bd6 100%);
+				color: #ffffff;
+				padding: 22px 28px;
+			}
+
+			.kicker {
+				margin: 0 0 6px;
+				font-size: 14px;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.04em;
+				opacity: 0.9;
+			}
+
+			h1 {
+				margin: 0;
+				font-size: clamp(28px, 5vw, 44px);
+				line-height: 1.15;
+			}
+
+			.split {
+				margin: 10px 0 0;
+				font-size: 15px;
+				opacity: 0.95;
+			}
+
+			.content {
+				padding: 34px 38px 40px;
+				font-size: 18px;
+				line-height: 1.75;
+			}
+
+			.stat-callout {
+				background: #f0f9ff;
+				border-left: 4px solid #008bd6;
+				border-radius: 4px;
+				padding: 14px 18px;
+				margin: 0 0 28px;
+				font-size: 16px;
+				line-height: 1.6;
+			}
+
+			.content :global(p) {
+				margin: 0 0 22px;
+			}
+
+			.content :global(ul) {
+				margin: 0 0 24px;
+				padding-left: 28px;
+			}
+
+			.content :global(li) {
+				margin-bottom: 8px;
+			}
+
+			.content :global(h2) {
+				margin: 34px 0 14px;
+				font-size: 23px;
+				line-height: 1.25;
+			}
+
+			.footer-back {
+				margin: 36px 0 0;
+				padding-top: 20px;
+				border-top: 1px solid #d9e8f4;
+				font-size: 15px;
+			}
+
+			@media (max-width: 768px) {
+				body {
+					padding: 12px;
+				}
+
+				.page {
+					padding: 12px;
+				}
+
+				.content {
+					padding: 22px 18px 26px;
+					font-size: 16px;
+				}
+
+				header {
+					padding: 18px;
+				}
+			}
+		</style>
+	</body>
+</html>

@@ -1,0 +1,283 @@
+---
+import SiteHeader from "../../components/SiteHeader.astro";
+
+interface BroadwayFrontmatter {
+	field: string;
+	capital: string;
+	splitCapital?: string;
+	category: string;
+	stat: string;
+	order?: number;
+}
+
+interface BroadwayModule {
+	frontmatter: BroadwayFrontmatter;
+	url?: string;
+}
+
+const modules = import.meta.glob<BroadwayModule>("./*.md", { eager: true });
+
+const categoryOrder = [
+	"Money & power",
+	"Frontier tech & industry",
+	"Culture, craft & sport",
+	"Health & nature",
+	"Hidden-gem monopolies",
+];
+
+const entries = Object.entries(modules).map(([path, mod]) => {
+	const slug = path.replace("./", "").replace(/\.md$/, "");
+	return {
+		slug,
+		href: `/broadway/${slug}`,
+		...mod.frontmatter,
+	};
+});
+
+const grouped = categoryOrder
+	.map((category) => ({
+		category,
+		items: entries
+			.filter((entry) => entry.category === category)
+			.sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.field.localeCompare(b.field)),
+	}))
+	.filter((group) => group.items.length > 0);
+
+const totalCount = entries.length;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Every Broadway in the world - HEYMART</title>
+		<meta
+			name="description"
+			content="The world's power-law capitals for industries, crafts, sports, and hidden-gem monopolies — each backed by data."
+		/>
+	</head>
+	<body>
+		<main class="page">
+			<SiteHeader />
+
+			<article class="post">
+				<header>
+					<h1>Every Broadway in the world</h1>
+				</header>
+
+				<div class="content">
+					<div class="preface">
+						<p>
+							Hi, as a preface to this page I want to call out that, in its current form, the content on this page is mostly AI-generated. There are still some reasons why I think it's still a useful page for you though.
+						</p>
+						<p>
+							This is a major topic of fascination for me so I've spent quite a bit of time researching this myself. Some of the locations in this list are places that came up during my own research, or from my own intuition.
+						</p>
+						<p>
+							Each capital is substantiated with evidence that I have checked myself. The general rules for this list are:
+						</p>
+						<p>
+							We're following a power law to capture 80% of the industry with as few locations as possible. In other words, by being in these locations, you are in the place of highest concentrations of the other experts in your chosen field. There is still some flex because some locations may be inaccessible to you for reasons like visas, distance, cost etc. but most of this list should be fairly accurate.
+						</p>
+						<p>
+							If you spot something missing, or something definitely wrong, and if you find something that you'd like to change, please <a href="https://x.com/martschweiger" target="_blank" rel="noopener noreferrer">DM me on X</a>!
+						</p>
+					</div>
+
+					<p class="inspiration">
+						Inspired by <a href="https://x.com/theVCalmanac/status/2025218789307285687" target="_blank" rel="noopener noreferrer">Chamath</a>
+						and the <a href="https://x.com/aporia9n/status/2089146377099968616" target="_blank" rel="noopener noreferrer">cities to live in your 20s</a> trope. Click any of the {totalCount} entries below for the evidence and sources.
+					</p>
+
+					{grouped.map((group) => (
+						<section class="category-section">
+							<h2>{group.category}</h2>
+							<ul class="broadway-list">
+								{group.items.map((item) => (
+									<li>
+										<div class="row-top">
+											<a class="field-link" href={item.href}>{item.field}</a>
+											<span class="arrow">&rarr;</span>
+											<span class="capital">{item.capital}</span>
+											{item.splitCapital && <span class="split">({item.splitCapital})</span>}
+										</div>
+										<div class="row-stat">{item.stat}</div>
+									</li>
+								))}
+							</ul>
+						</section>
+					))}
+				</div>
+			</article>
+		</main>
+
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				font-family: Verdana, system-ui, sans-serif;
+				background: #3d3d3d;
+				color: #1a1a1a;
+			}
+
+			body {
+				margin: 0;
+				min-height: 100vh;
+				padding: 24px;
+			}
+
+			.page {
+				width: 100%;
+				max-width: 1040px;
+				margin: 0 auto;
+				background: #ffffff;
+				border-radius: 8px;
+				padding: 20px;
+			}
+
+			a {
+				color: #1155cc;
+				text-decoration: underline;
+				text-decoration-thickness: 1px;
+				text-underline-offset: 2px;
+			}
+
+			a:hover {
+				color: #0b3d91;
+			}
+
+			.post {
+				border: 6px solid #d4f2ff;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+
+			header {
+				background: linear-gradient(180deg, #2ab7ff 0%, #008bd6 100%);
+				color: #ffffff;
+				padding: 22px 28px;
+			}
+
+			h1 {
+				margin: 0;
+				font-size: clamp(28px, 5vw, 44px);
+				line-height: 1.15;
+			}
+
+			.content {
+				padding: 34px 38px 40px;
+				font-size: 17px;
+				line-height: 1.65;
+			}
+
+			.content p {
+				margin: 0 0 18px;
+			}
+
+			.preface {
+				background: #fff8e1;
+				border-left: 4px solid #e88b1a;
+				border-radius: 4px;
+				padding: 18px 20px;
+				margin: 0 0 24px;
+				font-size: 15px;
+				line-height: 1.65;
+			}
+
+			.preface p:last-child {
+				margin-bottom: 0;
+			}
+
+			.inspiration {
+				font-size: 15px;
+				color: #444444;
+			}
+
+			.category-section {
+				margin-top: 32px;
+			}
+
+			h2 {
+				margin: 0 0 14px;
+				font-size: 22px;
+				line-height: 1.25;
+				padding-bottom: 6px;
+				border-bottom: 2px solid #d4f2ff;
+			}
+
+			.broadway-list {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+
+			.broadway-list li {
+				padding: 10px 14px;
+				border-radius: 6px;
+				background: #f8fcff;
+				border: 1px solid #e1f1fb;
+			}
+
+			.row-top {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 6px 8px;
+				font-size: 16px;
+			}
+
+			.field-link {
+				font-weight: 700;
+			}
+
+			.arrow {
+				color: #008bd6;
+				font-weight: 700;
+			}
+
+			.capital {
+				font-weight: 700;
+				color: #111111;
+			}
+
+			.split {
+				font-size: 14px;
+				color: #555555;
+			}
+
+			.row-stat {
+				margin-top: 4px;
+				font-size: 14px;
+				color: #444444;
+				line-height: 1.5;
+			}
+
+			@media (max-width: 768px) {
+				body {
+					padding: 12px;
+				}
+
+				.page {
+					padding: 12px;
+				}
+
+				.content {
+					padding: 22px 18px 26px;
+					font-size: 15px;
+				}
+
+				header {
+					padding: 18px;
+				}
+			}
+		</style>
+	</body>
+</html>
