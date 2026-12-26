@@ -4,7 +4,7 @@ title: "Places I've been"
 description: "Every country and city I've visited."
 ---
 
-18 countries, 43 cities (16 countries if you don't count layovers).
+18 countries, 44 cities (16 countries if you don't count layovers).
 
 ## USA
 - New York: Dec 2021, Sep–Oct 2023, Oct 2024, Mar 2026 (twice), Jul–Aug 2026
@@ -23,7 +23,7 @@ description: "Every country and city I've visited."
 - Vancouver: layover
 
 ## Brazil
-- Rio de Janeiro: as a kid
+- Rio de Janeiro: 2011
 
 ## France
 - Paris: as a kid
@@ -75,6 +75,7 @@ description: "Every country and city I've visited."
 
 ## Indonesia
 - Bali: Dec 2024
+- Jakarta: Oct 2026
 - Yogyakarta: as a kid
 - Bintan: as a kid
 - Batam: as a kid
